@@ -1,0 +1,213 @@
+/* =====================================================================
+   Единая визуальная система сайта (ветка Redisign).
+   Подключается последним на всех страницах. Правила: .cursor/rules/design-system.mdc
+   ===================================================================== */
+:root {
+  --ds-ink: #121212;
+  --ds-muted: #5f5f5f;
+  --ds-surface: #f3f3f3;
+  --ds-line: #e3e3e3;
+  --ds-red: #e30613;
+  --ds-r-xl: 3.2rem;
+  --ds-r-l: 2.4rem;
+  --ds-r-m: 1.8rem;
+  --ds-head: var(--ff-tt-firs-text, system-ui), system-ui;
+  /* фоны первых экранов продуктов */
+  --ds-bg-sistema: radial-gradient(60rem 46rem at 78% 30%, rgba(227, 6, 19, 0.38) 0%, rgba(227, 6, 19, 0) 70%), #101820;
+  --ds-bg-multicard: radial-gradient(60rem 46rem at 80% 30%, rgba(255, 42, 157, 0.75) 0%, rgba(255, 42, 157, 0) 70%), radial-gradient(40rem 30rem at 0% 100%, rgba(60, 200, 255, 0.35) 0%, rgba(60, 200, 255, 0) 70%), linear-gradient(120deg, #6a2ae6, #4a17b8);
+  --ds-bg-gift: radial-gradient(60rem 46rem at 82% 20%, rgba(130, 152, 255, 0.85) 0%, rgba(130, 152, 255, 0) 70%), linear-gradient(130deg, #4a62dc 0%, #3f56c4 55%, #2d3f9e 100%);
+  --ds-bg-zakaz: radial-gradient(56rem 44rem at 82% 30%, rgba(255, 120, 200, 0.7) 0%, rgba(255, 120, 200, 0) 70%), linear-gradient(140deg, #e60fa0, #b9057a);
+  --ds-bg-trade: radial-gradient(60rem 40rem at 78% 40%, rgba(227, 6, 19, 0.14) 0%, rgba(227, 6, 19, 0) 70%), #fdf0f0;
+  --ds-wine: radial-gradient(60rem 40rem at 100% 0%, rgba(176, 28, 44, 0.5) 0%, rgba(176, 28, 44, 0) 70%), linear-gradient(135deg, #7a0a14, #3f050b);
+}
+
+/* ---------- Первый экран продукта: одна раскладка для всех ---------- */
+.pp-hero__card { color: #fff; }
+.pp-hero__title em { color: var(--ds-hero-em, #fff); }
+.pp-hero__lead { color: rgba(255, 255, 255, 0.86); }
+.pp-hero .pp-btn:not(.pp-btn--line) { color: var(--ds-hero-btn, #121212); background: #fff; }
+.pp-hero .pp-btn--line { color: #fff; }
+.pp-hero .pp-btn--line:hover { background: rgba(255, 255, 255, 0.16); }
+
+.pp-hero--sp .pp-hero__card { background: var(--ds-bg-sistema); padding-bottom: 5.6rem; }
+.pp-hero--sp .pp-hero__card::before { background: linear-gradient(90deg, rgba(8, 14, 22, 0.92) 0%, rgba(8, 14, 22, 0.66) 55%, rgba(8, 14, 22, 0.4) 100%); }
+.pp-hero--sp { --ds-hero-btn: #121212; }
+
+.pg--multicard .pp-hero--mc .pp-hero__card { background: var(--ds-bg-multicard); }
+.pp-hero--mc { --ds-hero-em: #ffb8ea; --ds-hero-btn: #6a2ae6; }
+.pp-hero--mc .pp-cardstage::before, .pp-hero--mc .pp-cardstage::after { background: linear-gradient(120deg, #ffb3e6, #b98cff); opacity: 0.85; }
+.pp-hero--mc .pp-hero__brand img { background: #fff; border-radius: 1.2rem; padding: 0.5rem; }
+
+/* Витрина: оранжевый фон с узором, текст темный (контраст), как в слайде главной */
+.pp-hero--vp .pp-hero__card { color: #121212; }
+.pp-hero--vp .pp-hero__lead { color: #2e2005; }
+.pp-hero--vp { --ds-hero-em: #fff; --ds-hero-btn: #121212; }
+.pp-hero--vp .pp-btn--line { color: #121212; }
+
+.pp-hero--gp .pp-hero__card { background: var(--ds-bg-gift); }
+.pp-hero--gp { --ds-hero-em: #ffc83d; --ds-hero-btn: #3f56c4; }
+.pp-hero--zp .pp-hero__card { background: var(--ds-bg-zakaz); }
+.pp-hero--zp { --ds-hero-em: #ffe0f3; --ds-hero-btn: #b9057a; }
+/* Трейд-маркетинг: светлый теплый первый экран (полка читается лучше), темный текст, красная кнопка */
+.pp-hero--tm .pp-hero__card { color: #121212; background: var(--ds-bg-trade); }
+.pp-hero--tm .pp-hero__lead { color: #494949; }
+.pp-hero--tm { --ds-hero-em: var(--ds-red); --ds-hero-btn: #121212; }
+.pp-hero--tm .pp-btn:not(.pp-btn--line) { color: #fff; background: var(--ds-red); }
+.pp-hero--tm .pp-btn--line { color: #121212; box-shadow: inset 0 0 0 1.5px rgba(18, 18, 18, 0.55); }
+.pp-hero--tm .pp-btn--line:hover { background: rgba(255, 255, 255, 0.6); }
+
+/* бренд в первом экране: иконка в белой плашке + название */
+.pp-hero__brand { color: inherit; }
+.pp-hero__brand img { box-sizing: border-box; }
+.pp-hero--gp .pp-hero__brand img, .pp-hero--zp .pp-hero__brand img, .pp-hero--tm .pp-hero__brand img { background: #fff; border-radius: 1.2rem; padding: 0.6rem; }
+
+/* иллюстрация справа: картинка целиком, без обрезки */
+.pp-hero__art { position: relative; align-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.pp-hero__art img { display: block; width: 100%; height: auto; max-height: 52rem; object-fit: contain; }
+
+/* шаги «как это работает» внутри первого экрана (Gift Project) */
+.pp-hero__how { counter-reset: how; display: grid; gap: 1rem; margin: 2.4rem 0 0 !important; padding: 0; list-style: none; font-size: 1.7rem; line-height: 1.35; color: rgba(255, 255, 255, 0.9); }
+.pp-hero__how li { counter-increment: how; position: relative; display: flex; align-items: center; min-height: 3rem; padding-left: 4.4rem; }
+.pp-hero__how li::before { content: counter(how); position: absolute; left: 0; top: 50%; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; transform: translateY(-50%); color: var(--ds-hero-btn, #121212); background: #fff; font-family: var(--ds-head); font-weight: 500; font-size: 1.5rem; line-height: 1; }
+
+/* ---------- Плитки под первым экраном: всегда серые, цифра в цвете продукта ---------- */
+.pp-terms li { background: var(--ds-surface); }
+/* Система промо: бывшая красная полоса поверх фото -> те же серые плитки */
+.pp-hero .pp-panel { margin: 1.6rem 0 0; padding: 0; gap: 1.6rem; color: var(--ds-ink); background: none; box-shadow: none; }
+.pp-hero .pp-panel li { padding: 2.4rem 2.8rem; border-radius: var(--ds-r-l); background: var(--ds-surface); }
+.pp-hero .pp-panel h3 { color: var(--ds-red); font-size: 2rem; }
+.pp-hero .pp-panel p { color: var(--ds-muted); }
+
+@media (max-width: 1100px) {
+  .pp-hero .pp-panel { margin: 1.2rem 0 0; }
+  .pp-hero__art img { max-height: 44rem; }
+}
+@media (max-width: 700px) {
+  .pp-hero .pp-panel { gap: 0.8rem; }
+  .pp-hero .pp-panel li { padding: 1.8rem; border-radius: var(--ds-r-m); }
+  .pp-hero__how { font-size: 1.5rem; gap: 0.8rem; }
+  .pp-hero__how li { padding-left: 4rem; }
+}
+
+/* ---------- Ряд плиток под первым экраном (старая разметка Gift Project и zakazpodarka) ---------- */
+.pp .pp-hero .styles_block__tiles__1S12O { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 1.6rem; margin: 1.6rem 0 0 !important; padding: 0; background: none; }
+.pp .pp-hero .styles_block__tiles__1S12O > * { grid-area: auto !important; width: auto; min-width: 0; max-width: none; flex: none; margin: 0; }
+.pp .pp-hero .styles_tile__HmPUV { height: auto !important; min-height: 0 !important; padding: 2.4rem 2.8rem; border: 0; border-radius: var(--ds-r-l); background: var(--ds-surface); box-shadow: none; transform: none; }
+.pp .pp-hero .styles_tile__content__yiE64 { display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 1rem; height: auto; }
+.pp .pp-hero .styles_tile__info__fXcUG { margin: 0; }
+.pp .pp-hero .styles_tile__number__j51Gx { display: block; width: auto; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; color: var(--pg-accent, var(--pp-accent)); font-family: var(--ds-head); font-weight: 500; font-size: 3.2rem; line-height: 1; letter-spacing: -0.02em; opacity: 1; }
+.pp .pp-hero .styles_tile__title__gi_wX { margin: 0; color: var(--ds-ink); font-family: var(--ds-head); font-weight: 500; font-size: 1.7rem; line-height: 1.3; }
+.pp .pp-hero .pg-fn { margin-top: 1.2rem; }
+@media (max-width: 1100px) {
+  .pp .pp-hero .styles_block__tiles__1S12O { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.2rem; }
+}
+@media (max-width: 700px) {
+  .pp .pp-hero .styles_block__tiles__1S12O { gap: 0.8rem; }
+  .pp .pp-hero .styles_tile__HmPUV { padding: 1.8rem; border-radius: var(--ds-r-m); }
+  .pp .pp-hero .styles_tile__number__j51Gx { font-size: 2.4rem; }
+  .pp .pp-hero .styles_tile__title__gi_wX { font-size: 1.5rem; }
+}
+
+/* длинные заголовки первого экрана */
+.pp-hero--gp .pp-hero__title { font-size: 5.2rem; line-height: 1.05; }
+@media (max-width: 1100px) { .pp-hero--gp .pp-hero__title { font-size: 4.4rem; } }
+@media (max-width: 700px) { .pp-hero--gp .pp-hero__title { font-size: 3.2rem; } }
+/* Трейд-маркетинг: страница без .pg, отступ первого экрана как у остальных */
+.tt .pp-hero { padding: 2.4rem 0 0; }
+.tt .pp-hero__title { color: #121212; }
+
+/* ---------- «Кому подойдет»: серая панель с белыми плашками, без фоновой картинки и размытия ---------- */
+.pg .styles_block__XoHgX { color: var(--ds-ink); background: var(--ds-surface); }
+.pg .styles_block__XoHgX::before, .pg .styles_block__XoHgX::after { display: none; }
+.pg .styles_block__cover__ZHN0z { display: none; }
+.pg .styles_block__title__orvk8 { color: var(--ds-ink); font-size: 4.4rem; line-height: 1.1; }
+.pg .styles_block__tag__UVxiW { color: var(--ds-ink); background: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 1100px) { .pg .styles_block__title__orvk8 { font-size: 3.2rem; } }
+@media (max-width: 700px) { .pg .styles_block__title__orvk8 { font-size: 2.8rem; } }
+/* планшет: иллюстрации в первом экране шире */
+@media (min-width: 700.1px) and (max-width: 1100px) {
+  .pp-hero--gp .pp-hero__card, .pp-hero--zp .pp-hero__card, .pp-hero--tm .pp-hero__card { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); }
+}
+
+/* ---------- Статьи блога: заголовки без капса, как на остальных страницах ---------- */
+main:not([class]) h1.styles_title__6jkO5 { max-width: 86rem; margin-inline: auto; text-align: left; text-transform: none; font-size: 4.8rem; line-height: 1.1; letter-spacing: -0.02em; }
+main:not([class]) .styles_section__header__txUBw, main:not([class]) .styles_section__header__txUBw .styles_typography_variant_h2__v051Z { justify-content: flex-start; text-align: left; text-transform: none; }
+main:not([class]) .styles_section__header__txUBw .styles_typography_variant_h2__v051Z { font-size: 4.4rem; line-height: 1.1; letter-spacing: -0.02em; }
+@media (max-width: 1100px) {
+  main:not([class]) h1.styles_title__6jkO5 { font-size: 3.6rem; }
+  main:not([class]) .styles_section__header__txUBw .styles_typography_variant_h2__v051Z { font-size: 3.2rem; }
+}
+@media (max-width: 700px) {
+  main:not([class]) h1.styles_title__6jkO5 { font-size: 2.8rem; }
+  main:not([class]) .styles_section__header__txUBw .styles_typography_variant_h2__v051Z { font-size: 2.8rem; }
+}
+
+/* =====================================================================
+   Главная: Gift Project — иллюстрация (лендинг + телефон) вместо ноутбука на синем фоне.
+   Остальные блоки главной оформлены в products.css / cta.css / brands.css, здесь не переопределяются.
+   ===================================================================== */
+.ms-p.ms-p--gift .ms-gp__pic { background: var(--ds-bg-gift); }
+.ms-p.ms-p--gift .ms-gp__pic svg { display: none; }
+.ms-gp__art { position: absolute; inset: 5% 4%; display: block; width: 92%; height: 90%; object-fit: contain; }
+
+/* ---------- Подвал: широкая розовая карточка с формой, ниже ряд навигации и контактов, нижняя строка ---------- */
+.styles_footer__jkCQ4 { padding: 4rem 0 0; background: #fff; }
+.styles_footer__jkCQ4 .styles_footer__group_top__3mgA_ { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+/* Форма */
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 6.4rem; align-items: start; padding: 5.6rem; border-radius: var(--ds-r-xl); background: var(--ds-bg-trade); }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ > .styles_typography_variant_h4__gPYfa { max-width: 44rem; margin: 0; font-family: var(--ds-head); font-size: 5.2rem; line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; color: var(--ds-ink); }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ .styles_form__label___FbaG { color: #494949; }
+.styles_footer__jkCQ4 .styles_field__WPsCL { border-color: transparent; border-radius: 1.2rem; background: #fff; box-shadow: inset 0 0 0 1px #f3dcdc; }
+.styles_footer__jkCQ4 .styles_field__WPsCL:focus-within { box-shadow: inset 0 0 0 1.5px var(--ds-red); }
+.styles_footer__jkCQ4 .styles_field__input__m1HYY { background: transparent; }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ button[type="submit"] { min-width: 24rem; border-radius: 1.6rem; background: var(--ds-red); }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ button[type="submit"]:hover { background: #c00510; }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ button[type="submit"] .styles_button__text__4YFB_ { font-size: 1.6rem; font-weight: 500; text-transform: none; letter-spacing: 0; }
+
+/* Ряд: разделы в две колонки, контакты и соцсети, подписка */
+.styles_footer__jkCQ4 .styles_footer__information__MHska { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "nav contacts sub" "nav social sub"; gap: 2.4rem 4.8rem; align-content: start; padding: 5.6rem 0 4.8rem; }
+.styles_footer__jkCQ4 .styles_footer__group_information___CaTG, .styles_footer__jkCQ4 .styles_footer__meta__t_h28 { display: contents; }
+.styles_footer__jkCQ4 .styles_footer__navigation__jJ75m { grid-area: nav; }
+.styles_footer__jkCQ4 .styles_footer__navigationMobile__cPjLv { grid-area: nav; }
+.styles_footer__jkCQ4 .styles_footer__contacts__Vw_M0 { grid-area: contacts; display: grid; gap: 0.6rem; align-content: start; }
+.styles_footer__jkCQ4 .styles_footer__subscription__gUeLZ { grid-area: sub; margin: 0; }
+.styles_footer__jkCQ4 .styles_footer__group_other__WrGz1 { grid-area: social; display: flex; align-self: end; margin: 0; padding: 0; border: 0; }
+.styles_footer__jkCQ4 .styles_navigation__fNf91 { display: grid; grid-template-columns: repeat(2, max-content); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 1.4rem 4.8rem; font-size: 1.6rem; line-height: 1.3; }
+.styles_footer__jkCQ4 .styles_navigation__fNf91 a { color: var(--ds-ink); text-decoration: none; transition: color 0.2s; }
+.styles_footer__jkCQ4 .styles_navigation__fNf91 a:hover { color: var(--ds-red); }
+.styles_footer__jkCQ4 .styles_footer__contacts__Vw_M0 a { font-family: var(--ds-head); font-size: 2.4rem; line-height: 1.25; font-weight: 500; color: var(--ds-ink); white-space: nowrap; transition: color 0.2s; }
+.styles_footer__jkCQ4 .styles_footer__contacts__Vw_M0 a:hover { color: var(--ds-red); }
+.styles_footer__jkCQ4 .styles_footer__subscription__gUeLZ .styles_typography_variant_p3-r__Z5IfV { color: var(--ds-ink); font-size: 1.6rem; }
+.styles_footer__jkCQ4 .styles_form__submit__HRnsZ { border-radius: 1rem; color: #fff; background: var(--ds-red); }
+.styles_footer__jkCQ4 .styles_form__submit__HRnsZ:hover { background: #c00510; }
+.styles_footer__jkCQ4 .styles_form__submit__HRnsZ svg { color: #fff; }
+.styles_footer__jkCQ4 .styles_footer__socials__Izgat { display: flex; gap: 0.8rem; margin: 0; }
+.styles_footer__jkCQ4 .styles_footer__socials__Izgat a { width: 4.4rem; height: 4.4rem; min-height: 0; padding: 0; border-radius: 50%; background: var(--ds-red); transition: background-color 0.2s, transform 0.2s; }
+.styles_footer__jkCQ4 .styles_footer__socials__Izgat a:hover { background: #c00510; transform: translateY(-2px); }
+
+/* Нижняя строка */
+.styles_footer__jkCQ4 .styles_footer__group_bottom__k9YuW { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 3.2rem; margin: 0; padding: 2.4rem 0 3.2rem; border-top: 1px solid #ececec; }
+.styles_footer__jkCQ4 .styles_footer__group_bottom__k9YuW .styles_typography_variant_p3-r__Z5IfV { font-size: 1.4rem; color: var(--ds-muted); }
+.styles_footer__jkCQ4 .styles_footer__group_links__0q6ZI { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.8rem 3.2rem; }
+.styles_footer__jkCQ4 .styles_footer__group_links__0q6ZI a { color: var(--ds-muted); text-decoration: none; transition: color 0.2s; }
+.styles_footer__jkCQ4 .styles_footer__group_links__0q6ZI a:hover { color: var(--ds-ink); }
+
+@media (max-width: 1100px) {
+  .styles_footer__jkCQ4 .styles_footer__form__dCvAJ { grid-template-columns: minmax(0, 1fr); row-gap: 2.8rem; }
+  .styles_footer__jkCQ4 .styles_footer__information__MHska { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "nav contacts" "nav social" "sub sub"; }
+}
+@media (max-width: 700px) {
+  .styles_footer__jkCQ4 { padding-top: 2.4rem; }
+  .styles_footer__jkCQ4 .styles_footer__form__dCvAJ { padding: 3.2rem 2.4rem; border-radius: var(--ds-r-l); text-align: left; }
+  .styles_footer__jkCQ4 .styles_footer__form__dCvAJ > .styles_typography_variant_h4__gPYfa { font-size: 3.2rem; text-align: left; }
+  .styles_footer__jkCQ4 .styles_footer__form__dCvAJ button[type="submit"] { width: 100%; min-width: 0; }
+  .styles_footer__jkCQ4 .styles_footer__information__MHska { grid-template-columns: minmax(0, 1fr); grid-template-areas: "contacts" "social" "sub" "nav"; gap: 2.4rem; padding: 4rem 0 2.4rem; text-align: left; }
+  .styles_footer__jkCQ4 .styles_footer__contacts__Vw_M0, .styles_footer__jkCQ4 .styles_footer__subscription__gUeLZ { justify-items: start; text-align: left; }
+  .styles_footer__jkCQ4 .styles_footer__contacts__Vw_M0 a { font-size: 2.2rem; }
+  .styles_footer__jkCQ4 .styles_footer__group_other__WrGz1 { justify-content: flex-start; align-self: start; }
+  .styles_footer__jkCQ4 .styles_footer__group_bottom__k9YuW, .styles_footer__jkCQ4 .styles_footer__group_links__0q6ZI { flex-direction: column; align-items: flex-start; text-align: left; gap: 0.8rem; }
+}
+.styles_footer__jkCQ4 .styles_footer__group_top__3mgA_ { justify-items: stretch; }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ, .styles_footer__jkCQ4 .styles_footer__information__MHska { width: 100%; max-width: none; box-sizing: border-box; }
+.styles_footer__jkCQ4 .styles_footer__form__dCvAJ > form { width: 100%; max-width: none; }

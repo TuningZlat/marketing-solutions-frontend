@@ -1,0 +1,366 @@
+:root { --ms-graphite: #34373d; }
+
+/* Шапка без разделителя. */
+#header .styles_header__inner__cNScH {
+  border-bottom: 0;
+}
+
+#header #lang-toggle {
+  box-sizing: border-box;
+  height: 4rem;
+  border: 1px solid transparent;
+  border-radius: 1.2rem;
+  background-color: var(--color-black-10);
+  color: var(--color-black-100);
+}
+
+#header #lang-toggle:is(:hover, [aria-expanded="true"]) {
+  background-color: var(--color-black-20);
+}
+
+@media (min-width: 700.1px) and (max-width: 1100px) {
+  #header #lang-toggle { height: 4.8rem; }
+}
+
+/* Добавочный отступ не зависит от масштаба шрифта. */
+#main.ms-fit > .styles_section__xrWYt {
+  --section-inset: calc(2.4rem + 36px);
+  padding-block: var(--section-inset);
+}
+
+.ms-catalog-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--section-inset);
+}
+
+@media (max-width: 700px) {
+  #main.ms-fit > .styles_section__xrWYt {
+    --section-inset: calc(1.6rem + 36px);
+  }
+
+  .ms-sp__top {
+    padding-block: calc(var(--u) * 4.4) calc(var(--u) * 7.8);
+  }
+
+  /* На телефоне сохраняем все шесть пунктов и делим их на две группы. */
+  .ms-p .ms-sp__extra {
+    display: block;
+    margin: 0 calc(var(--u) * -0.6) calc(var(--u) * 0.6);
+    padding: calc(var(--u) * 0.7) calc(var(--u) * 1.4);
+    border-radius: calc(var(--u) * 1.8);
+    background: #fff;
+  }
+
+  .ms-sp__bottom :is(.ms-sp__law, .ms-sp__extra) li {
+    display: block;
+    padding-block: 1.2rem;
+  }
+}
+
+@media (min-width: 700.1px) {
+  .ms-hero__tabs {
+    width: 88%;
+    margin-inline: auto;
+  }
+
+  .ms-hero__tab {
+    min-height: 4.2rem;
+    padding-block: 1.4rem 0.7rem;
+  }
+
+  .ms-group > p {
+    margin-inline-start: auto;
+    text-align: right;
+  }
+
+  /* Высота исходного баннера при однострочном заголовке — 34.76 единицы. */
+  .ms-sp__top {
+    box-sizing: border-box;
+    min-height: calc(var(--u) * 34.76 * 1.2);
+    justify-content: center;
+  }
+
+  /* Общая сетка и одинаковая типографика у обеих троек. */
+  .ms-sp__bottom {
+    --column-gap: calc(var(--u) * 2.4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--u) * 2) var(--column-gap);
+    align-items: start;
+  }
+
+  .ms-sp__law ul,
+  .ms-sp__extra {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--column-gap);
+    align-self: start;
+  }
+
+  .ms-sp__law b { display: block; }
+  .ms-sp__extra li { padding: 0; border: 0; }
+  .ms-p .ms-sp__extra h3 { line-height: 1.25; }
+
+}
+
+@media (min-width: 1100.1px) {
+  .ms-sp__bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+
+  .ms-sp__law {
+    display: grid;
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+
+  .ms-sp__law ul { margin-top: 0; }
+
+  .ms-sp__extra {
+    grid-area: 2 / 2;
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
+}
+
+/* Слайдер. Высоту задаёт самый высокий из четырёх слайдов. */
+.ms-hero__tab {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+/* На десктопе каталог задавал максимальную высоту 54.41rem. */
+@media (min-width: 1100.1px) {
+  .ms-hero__slide { min-height: calc(54.41rem * 1.15); }
+  .ms-hero__actions { padding-bottom: 5.6rem; }
+  .ms-hero__facts { padding-block: calc(3.2rem - 10px) 4rem; }
+}
+@media (min-width: 700.1px) {
+  .ms-hero__head { align-content: center; }
+}
+@media (min-width: 700.1px) and (max-width: 900px) {
+  .ms-hero__slide { min-height: calc(56rem * 1.15); }
+}
+@media (min-width: 900.1px) and (max-width: 1100px),
+       (min-width: 1100.1px) and (max-height: 800px) {
+  .ms-hero__slide { min-height: calc(44rem * 1.15); }
+  .ms-hero__actions { padding-bottom: 3.4rem; }
+  .ms-hero__facts { padding-block: calc(2rem - 10px) 2.4rem; }
+}
+@media (max-width: 700px) {
+  .ms-hero__head { padding-block: 4.4rem 3.6rem; }
+  .ms-hero__actions { padding-block: 3.6rem 4rem; }
+}
+
+/* Интервалы после заголовков и перед группами действий. */
+#main { --section-gap-extra: 14px; --description-extra: 4px; }
+.ms-group, .ms-of__head, .ms-p__split { padding-bottom: var(--section-gap-extra); }
+.ms-tr__foot, .ms-press .styles_section__footer__aPNoM,
+.ms-vp__head .ms-p__btns, .ms-co__foot { padding-top: var(--section-gap-extra); }
+.ms-p .ms-list { margin-bottom: calc(var(--u) * 2 + var(--section-gap-extra)); }
+.ms-p .ms-gp__nums { padding-bottom: calc(var(--u) * 2.4 + var(--section-gap-extra)); }
+.ms-p__more { margin-top: calc(var(--u) * 2 + var(--section-gap-extra)); }
+.ms-cta__body > .ms-cta__btn { margin-top: calc(2.8rem + var(--section-gap-extra)); }
+
+/* Система промо */
+.ms-sp__logo { margin-bottom: 10px; }
+.ms-sp__top .ms-p__btns { padding-top: 10px; }
+.ms-p .ms-sp__panel { padding-block: calc(var(--u) * 3.13); }
+.ms-sp__bottom { padding-block: calc(var(--u) * 3.9) calc(var(--u) * 4.3); }
+.ms-sp__bottom { counter-reset: launch-step; }
+.ms-sp__bottom li { counter-increment: launch-step; }
+.ms-sp__bottom li::before {
+  content: counter(launch-step, decimal-leading-zero) " →";
+  display: block;
+  margin-bottom: calc(var(--u) * 1.2);
+  color: #b6bbc3;
+  font: 500 calc(var(--u) * 2.2)/1.1 var(--ff-head);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Подарки и награды */
+#main > section:has(.ms-p--multicard) { background: #f9f7ff; }
+.ms-p__split { display: flex; justify-content: center; align-items: center; text-align: center; text-wrap: balance; gap: calc(var(--u) * 1.6); }
+.ms-p__split .ms-p__logo { flex: none; }
+.ms-p__split .ms-p__title { margin: 0; }
+.ms-p--multicard .ms-step:first-child, .ms-p--multicard .ms-p__more { background: #fff; }
+@media (min-width: 1100.1px) {
+  .ms-step__pic { height: calc(var(--u) * 27.6); }
+  .ms-step { padding-bottom: calc(var(--u) * 3.68); }
+}
+
+/* Общий фон двух колонок zakazpodarka.ru и одинаковые поля с Gift Project. */
+.ms-p--zakaz {
+  color: #fff;
+  background: linear-gradient(120deg, #e60fa0, #b9057a 65%, #a7066b);
+}
+.ms-zp__panel { background: transparent; }
+.ms-zp__body .ms-p__logo img { filter: brightness(0) invert(1); }
+.ms-zp__body .ms-p__title em, .ms-zp__body .ms-list li::before,
+.ms-zp__body .ms-p__text { color: inherit; }
+.ms-zp__body .ms-list p { color: rgb(255 255 255 / 70%); }
+.ms-zp__body .ms-list li { border-color: rgb(255 255 255 / 28%); }
+.ms-zp__body .ms-p__btn { background: #fff; color: #a7066b; }
+.ms-zp__body .ms-p__btn:hover { background: #fff1f9; filter: none; }
+@media (min-width: 700.1px) {
+  .ms-p--zakaz, .ms-p--gift {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.6rem;
+  }
+  .ms-zp__body, .ms-gp__head { padding-inline: 3.6rem; }
+}
+#main > section:has(.ms-p--gift), footer#consultation { background: #f3f3f3; }
+.ms-gp__head { background: #fff; }
+
+@media (min-width: 700.1px) and (max-width: 1100px) {
+  .ms-sp__bottom { padding-block: calc(var(--u) * 5); }
+  .ms-p .ms-sp__panel { padding-block: calc(var(--u) * 3.5); }
+  .ms-step__pic { height: calc(var(--u) * 22); }
+  .ms-zp__body, .ms-gp__head { padding-inline: 2.8rem; }
+  .ms-p__split .ms-p__title { font-size: calc(var(--u) * 3); }
+}
+@media (max-width: 1100px) {
+  .ms-cta__body > .ms-cta__btn { margin-top: calc(2rem + var(--section-gap-extra)); }
+}
+@media (max-width: 700px) {
+  .ms-hero__tab span { overflow-wrap: anywhere; }
+  .ms-p .ms-sp__panel { padding-block: calc(var(--u) * 2.5); }
+  .ms-sp__bottom { padding-block: calc(var(--u) * 3.5); }
+  .ms-sp__bottom li > :is(b, h3) { overflow-wrap: anywhere; }
+  .ms-p__split { display: block; }
+  .ms-p__split .ms-p__logo, .ms-p__split .ms-p__title { display: inline; font-size: calc(var(--u) * 2.2); }
+  .ms-p__split .ms-p__logo img { display: inline-block; vertical-align: middle; margin-right: calc(var(--u) * 0.6); }
+  .ms-p__split .ms-p__title { line-height: 1.35; }
+  .ms-step { min-height: calc(var(--u) * 10.35); padding-block: calc(var(--u) * 1.7); }
+  .ms-p__more { margin-top: calc(var(--u) * 1.2 + var(--section-gap-extra)); }
+  .ms-p .ms-gp__nums { padding-bottom: calc(var(--u) * 1.2 + var(--section-gap-extra)); }
+  .ms-zp__body, .ms-gp__head { padding-inline: 1.6rem; }
+}
+
+/* Общий фон и фиксированный интервал внутри каждого направления. */
+#main > section:has(.ms-p--sistema) { background: #f6f7f8; }
+.ms-p.ms-p--sistema { background: #fff; }
+#main .ms-consultation { padding-top: 52px; }
+
+/* Интервал внутри пар заголовок — описание. Поля самих карточек прежние. */
+.ms-hero__facts li > b + span { margin-top: calc(0.6rem + var(--description-extra)); }
+.ms-p .ms-sp__panel p {
+  margin-top: calc(var(--u) * 0.6 + var(--description-extra));
+  color: rgb(255 255 255 / 70%);
+}
+.ms-p .ms-sp__bottom li p { margin-top: calc(var(--u) * 0.4 + var(--description-extra)); }
+.ms-p .ms-step p, .ms-p .ms-list p, .ms-gp__tiles li p, .ms-gp__nums li span,
+.ms-vp__tile p, .ms-co__docs b + span, .ms-co__card h3 + .ms-co__note {
+  padding-top: var(--description-extra);
+}
+@media (min-width: 700.1px) {
+  .ms-terms b { margin-bottom: calc(var(--u) * 0.2 + var(--description-extra)); }
+}
+@media (max-width: 700px) {
+  .ms-p .ms-sp__panel p { margin-top: calc(var(--u) * 0.3 + var(--description-extra)); }
+  .ms-sp__bottom li::before { margin-bottom: 0.8rem; }
+  .ms-sp__bottom .ms-sp__law, .ms-sp__bottom .ms-sp__extra { padding-block: 0; }
+  .ms-sp__bottom { padding-block: 1.6rem; }
+}
+
+#header { transition: box-shadow 220ms ease; }
+#header.is-scrolled { box-shadow: 0 7px 22px -8px rgb(23 30 43 / 10%); }
+.ms-tr__res b { font-variant-numeric: tabular-nums; }
+
+/* Одинаковые направляющие у верхней и нижней сетки компании. */
+@media (min-width: 900.1px) {
+  .ms-co__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.6rem;
+  }
+  .ms-co__card--lead { grid-column: span 2; }
+  .ms-co__card--stat { grid-template-columns: 13.2rem minmax(0, 1fr); }
+}
+@media (min-width: 900.1px) and (max-width: 1100px) {
+  .ms-co__cards { column-gap: 1.2rem; }
+  .ms-co__card--stat { grid-template-columns: 10rem minmax(0, 1fr); padding-inline: 1.4rem; }
+}
+@media (min-width: 1100.1px) and (max-height: 800px) {
+  .ms-co__cards { column-gap: 1rem; }
+}
+@media (max-width: 700px) {
+  .ms-co__cards { grid-template-columns: minmax(0, 1fr); }
+  .ms-co__card--stat { grid-template-columns: 8rem minmax(0, 1fr); padding-inline: 1.4rem; }
+  .ms-co .ms-co__card--stat h3 { margin: 0; align-self: center; }
+}
+
+#main .ms-press { background: #f3f3f3; }
+.ms-press .styles_card__DfrLt { background: #fff; }
+.ms-press .styles_card__DfrLt:not(:first-child) .styles_card__source___st5u { background: #f3f3f3; }
+.ms-press .styles_card__DfrLt:first-child,
+.ms-press .styles_card__DfrLt:first-child:hover { background: var(--ms-graphite); }
+.ms-press .styles_card__DfrLt:first-child:hover { box-shadow: 0 1.8rem 4rem rgb(28 32 40 / 15%); }
+#consultation .styles_footer__form__dCvAJ { background: #fff; }
+
+/* Сохраняем нижнее поле у подписей слайдера. */
+@media (min-width: 700.1px) and (max-width: 900px) {
+  .ms-hero__facts { padding-top: calc(2.4rem - 10px); }
+}
+@media (max-width: 700px) {
+  .ms-hero__facts { padding-top: max(0.6rem, 1.6rem - 10px); }
+}
+
+/* Витрина промо. Увеличиваем только вертикальные размеры, сохраняя пропорции логотипов. */
+.ms-vp__top { --vp-scale: 1.15; padding-block: calc(var(--u) * 3.2 * var(--vp-scale)); }
+.ms-vp__pic .ms-catalog {
+  min-height: calc(var(--u) * 32.44 * var(--vp-scale));
+  padding-block: calc(var(--u) * 2 * var(--vp-scale));
+}
+.ms-vp__pic .ms-catalog__grid { row-gap: calc(var(--u) * var(--vp-scale)); }
+.ms-vp__pic .ms-catalog__bar { margin-bottom: calc(var(--u) * 1.4 * var(--vp-scale)); }
+.ms-vp__count { padding-block: calc(var(--u) * 0.95); }
+.ms-vp__pic .ms-catalog__item { padding-block: calc(var(--u) * var(--vp-scale)); }
+.ms-vp__pic .ms-catalog__logo img { max-height: calc(var(--u) * 4.6 * var(--vp-scale)); }
+.ms-vp__pic .ms-catalog__pick { padding-block: calc(var(--u) * 0.9); }
+@media (min-width: 700.1px) and (max-width: 1100px) {
+  .ms-vp__top { padding-block: calc(var(--u) * 2.4 * var(--vp-scale)); }
+  .ms-vp__head { padding-block: calc(var(--u) * 2.6); }
+}
+@media (min-width: 700.1px) and (max-width: 900px) {
+  .ms-vp__head { padding-block: calc(var(--u) * 3.6); }
+}
+@media (max-width: 700px) {
+  .ms-vp__top { padding-block: calc(var(--u) * 3.6) calc(var(--u) * 1.2); gap: calc(var(--u) * 3.4); }
+  .ms-vp__pic { min-height: calc(var(--u) * 14.52 * var(--vp-scale)); }
+  .ms-vp__pic .ms-catalog {
+    min-height: 0;
+    padding-block: calc(var(--u) * 1.38);
+  }
+  .ms-vp__pic .ms-catalog__bar { margin-bottom: calc(var(--u) * 1.15); }
+  .ms-vp__count { padding-block: calc(var(--u) * 0.7); }
+  .ms-vp__pic .ms-catalog__item { padding-block: calc(var(--u) * 0.92); }
+  .ms-vp__pic .ms-catalog__logo { height: calc(var(--u) * 4.4 * var(--vp-scale)); }
+  .ms-vp__pic .ms-catalog__logo img { max-height: calc(var(--u) * 3.4 * var(--vp-scale)); }
+  .ms-vp__pic .ms-catalog__pick { padding-block: calc(var(--u) * 0.68); }
+}
+
+/* Второстепенные действия и навигация. */
+.ms-press .styles_card__DfrLt:not(:first-child) .styles_card__footer__mF3kq::after {
+  background-color: #a6aab1;
+  transition: background-color 200ms ease, transform 250ms ease;
+}
+.ms-press .styles_card__DfrLt:not(:first-child):is(:hover, :focus-visible) .styles_card__footer__mF3kq::after {
+  background-color: var(--ms-graphite);
+}
+.ms-of .ms-of__go, .ms-co .ms-co__btn, .ms-press .styles_section__footer__aPNoM a {
+  background: transparent;
+  color: var(--ms-graphite);
+  box-shadow: inset 0 0 0 1.5px #a5a8ae;
+}
+.ms-press .styles_section__footer__aPNoM a span { color: inherit; }
+.ms-of .ms-of__go:is(:hover, :focus-visible), .ms-co .ms-co__btn:hover, .ms-press .styles_section__footer__aPNoM a:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ms-graphite);
+  filter: none;
+}
+.ms-of__tabs button { background: #f3f3f3; }
+.ms-of__tabs button:hover { background: #e6e7ea; }
+.ms-of__tabs button[aria-pressed="true"] { background: var(--ms-graphite); }
+#consultation .styles_footer__socials__Izgat a { background: var(--ms-graphite); }
+#consultation .styles_footer__socials__Izgat a:is(:hover, :focus-visible) { background: var(--ds-red); }

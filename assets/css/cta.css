@@ -1,0 +1,104 @@
+/* Блоки заявок на главной. Каждый продолжает стиль блока, под которым стоит: Мультикарта, Sistema Promo, Gift Project,
+   «О компании». Цвет кнопки задает --accent. Формы отправляет assets/js/forms.js, поля он находит по name и type. */
+
+.ms-cta { --accent: #e30613; --ff-head: var(--ff-tt-firs-text, system-ui), system-ui; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; min-height: 36rem; border-radius: 3.2rem; color: #121212; }
+.ms-cta__body { padding: 4.8rem; }
+.ms-cta h2 { margin: 0; font-family: var(--ff-head); font-weight: 500; font-size: 4rem; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+.ms-cta__text { margin: 1.6rem 0 0; max-width: 54rem; font-size: 1.8rem; line-height: 1.45; text-wrap: pretty; }
+.ms-cta__btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.6rem;
+  margin-top: 2.8rem;
+  padding: 1rem 2.8rem;
+  border: 0;
+  border-radius: 1.6rem;
+  font-family: var(--ff-head);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: filter 250ms ease;
+}
+.ms-cta__btn:hover { filter: brightness(0.88); }
+.ms-cta :is(a, button, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ms-cta__pic { position: absolute; z-index: -1; bottom: 0; display: block; width: auto; max-width: none; }
+.ms-cta::before, .ms-cta::after { position: absolute; z-index: -1; }
+
+/* Мультикарта: веер карт на голубом */
+.ms-cta--multicard { --accent: #0b50f0; background: #d5e6ff; }
+.ms-cta--multicard::before { content: ""; right: -12rem; top: -18rem; width: 74rem; height: 74rem; border-radius: 50%; background: #b9d5ff; }
+.ms-cta__cards { display: grid; place-items: center; font-size: 3.8rem; }
+.ms-cta__cards > * { grid-area: 1 / 1; }
+.ms-cta__cards > i { width: 10em; height: 6.2em; border-radius: 0.5em; box-shadow: 0 0.3em 0.8em rgba(6, 18, 84, 0.2); }
+.ms-cta__cards > i:nth-child(1) { background: linear-gradient(120deg, #3cc8ff, #8a3cf0); transform: translate(1.1em, -0.5em) rotate(13deg); }
+.ms-cta__cards > i:nth-child(2) { background: linear-gradient(120deg, #ff7ccc, #a23ee8); transform: translate(0.5em, -0.2em) rotate(4deg); }
+.ms-cta__cards .ms-card--blue { font-size: 1em; }
+
+/* Sistema Promo: человек в красном круге */
+.ms-cta--sistema { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); background: #ffe6e7; }
+.ms-cta--sistema .ms-cta__pic { right: 0; height: 96%; }
+
+/* Gift Project: сиреневый фон и его повернутые квадраты */
+.ms-cta--gift { --accent: #4058c2; background: #d9e0ff; }
+.ms-cta--gift::before { content: ""; right: -8rem; top: -8rem; width: 52rem; height: 52rem; border-radius: 5rem; background: #4058c2; transform: rotate(-30deg); }
+.ms-cta--gift::after { content: ""; right: 48%; bottom: -3rem; width: 12rem; height: 12rem; border-radius: 2.4rem; background: #4058c2; transform: rotate(16deg); }
+
+/* После «О компании»: фирменный красный Marketing Solutions */
+.ms-cta--company { color: #fff; background: #e30613; }
+.ms-cta--company::before, .ms-cta--company::after { content: ""; border-radius: 50%; background: #f0303a; }
+.ms-cta--company::before { right: -14rem; top: -22rem; width: 86rem; height: 86rem; }
+.ms-cta--company::after { left: 38%; bottom: -5rem; width: 14rem; height: 14rem; }
+
+/* Форма на белой карточке: телефон, согласие, кнопка */
+.ms-cta__card { margin: 4rem 4.8rem 4rem 0; padding: 3.2rem; border-radius: 2.4rem; color: #121212; background: #fff; }
+.ms-cta__field { display: block; }
+.ms-cta__field > span { display: block; margin-bottom: 0.8rem; font-size: 1.5rem; line-height: 1.3; }
+.ms-cta__field input { box-sizing: border-box; display: block; width: 100%; height: 5.6rem; padding: 0 2rem; border: 1px solid #b9b9b9; border-radius: 1.6rem; font: inherit; font-size: 1.8rem; color: #121212; background: #fff; }
+.ms-cta__field input::placeholder { color: #6b6b6b; opacity: 1; }
+.ms-cta__field input[aria-invalid="true"] { border-color: #e30613; box-shadow: inset 0 0 0 1px #e30613; }
+.ms-cta__card .ms-cta__btn { width: 100%; margin-top: 1.2rem; }
+.ms-cta__card [data-msf-field="consent"] { margin: 1.6rem 0 0.8rem; }
+.ms-cta .msf-success { padding: 1.6rem 0; }
+
+@media (min-width: 700.1px) and (max-width: 1100px) {
+  .ms-cta { min-height: 30rem; border-radius: 2.4rem; }
+  .ms-cta__body { padding: 3.2rem; }
+  .ms-cta h2 { font-size: 2.8rem; }
+  .ms-cta__text { margin-top: 1.2rem; font-size: 1.6rem; }
+  .ms-cta__btn { margin-top: 2rem; }
+  .ms-cta__cards { font-size: 2.6rem; }
+  .ms-cta--multicard::before { top: -10rem; width: 50rem; height: 50rem; }
+  .ms-cta--sistema .ms-cta__pic { right: -11rem; height: 84%; }
+  .ms-cta--gift::before { width: 40rem; height: 40rem; }
+  .ms-cta--gift::after { display: none; }
+  .ms-cta--company::before { right: -24rem; width: 70rem; height: 70rem; }
+  .ms-cta__card { margin: 3.2rem 3.2rem 3.2rem 0; padding: 2.4rem; }
+}
+
+@media (max-width: 700px) {
+  .ms-cta { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 2.4rem; }
+  .ms-cta__body { padding: 2.4rem 2rem; }
+  .ms-cta h2 { font-size: 2.6rem; }
+  .ms-cta__text { margin-top: 1rem; font-size: 1.6rem; }
+  .ms-cta__btn { width: 100%; min-height: 5.2rem; margin-top: 2rem; }
+  .ms-cta__cards { padding: 2rem 0 4.4rem; font-size: 2.3rem; }
+  .ms-cta--multicard::before { right: -6rem; top: auto; bottom: -16rem; width: 46rem; height: 46rem; }
+  .ms-cta--sistema .ms-cta__pic { position: static; justify-self: end; height: 22rem; }
+  .ms-cta--gift::before { right: -14rem; top: auto; bottom: -10rem; width: 34rem; height: 34rem; }
+  .ms-cta--gift::after { display: none; }
+  .ms-cta--company::before { right: -20rem; top: 8rem; width: 60rem; height: 60rem; }
+  .ms-cta--company::after { display: none; }
+  .ms-cta:has(.ms-cta__card) .ms-cta__body { padding-bottom: 2rem; }
+  .ms-cta__card { margin: 0 1rem 1rem; padding: 1.6rem; border-radius: 1.8rem; }
+}
+
+/* Мультикарта+: фиолетово-розовая гамма продукта */
+.ms-cta--multicard { --accent: #6a2ae6; background: #f1eaff; }
+.ms-cta--multicard::before { background: radial-gradient(circle at 40% 40%, #ffd3ec 0%, #e2d4ff 70%); }
