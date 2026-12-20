@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#00AFCA"/>
+  <circle cx="320" cy="300" r="90" fill="#FEC50C"/>
+  <circle cx="345" cy="300" r="78" fill="#00AFCA"/>
+  <g fill="#FEC50C">
+    <circle cx="320" cy="210" r="8"/><circle cx="355" cy="218" r="8"/>
+    <circle cx="385" cy="240" r="8"/><circle cx="402" cy="275" r="8"/>
+    <circle cx="402" cy="325" r="8"/><circle cx="385" cy="360" r="8"/>
+    <circle cx="355" cy="382" r="8"/><circle cx="320" cy="390" r="8"/>
+    <circle cx="285" cy="382" r="8"/><circle cx="255" cy="360" r="8"/>
+    <circle cx="238" cy="325" r="8"/><circle cx="238" cy="275" r="8"/>
+    <circle cx="255" cy="240" r="8"/><circle cx="285" cy="218" r="8"/>
+  </g>
+  <path d="M500 170c40 55 95 95 160 120-55 30-105 80-140 145-20-55-55-100-100-135 50-20 90-60 80-130z" fill="#FEC50C"/>
+</svg>
